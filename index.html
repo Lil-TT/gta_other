@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GTA VI 官网视差效果 - GSAP 实现</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <main>
+        <section class="hero-section">
+
+            <div class="background-layer">
+                <img src="./p4_img11.jpg" alt="GTA VI Background Image">
+            </div>
+
+            <div class="midground-layer">
+                <img src="./logo.png" alt="GTA VI Logo">
+            </div>
+
+            <div class="foreground-layer">
+                <img src="./front_img_peiwan.png" alt="">
+            </div>
+
+            <div class="overlay">
+                <svg width="100%" height="100%" preserveAspectRatio="none">
+                    <defs>
+                        <mask id="logoRevealMask">
+                            <rect width="100%" height="100%" fill="white" />
+                            <path id="logoMask" fill="black"></path>
+                        </mask>
+                    </defs>
+                    <rect width="100%" height="100%" fill="#000" mask="url(#logoRevealMask)" />
+                </svg>
+            </div>
+
+            <div class="overlay-copy">
+                <h1>
+                    VICE CITY<br />
+                    WE OWN THIS<br />
+                    STREET
+                </h1>
+            </div>
+            <div class="logo-container"></div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

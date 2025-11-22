@@ -1,0 +1,151 @@
+/* 通用重置 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: sans-serif;
+}
+
+/* 视差区域容器 */
+.hero-section {
+    position: relative;
+    height: 100vh; /* 视口高度 */
+    overflow: hidden;
+    /* 辅助居中 */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* 三个分层，用于堆叠和视差 */
+.background-layer,
+.midground-layer,
+.foreground-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Z-Index 层级控制：前景 > 中景 > 背景 */
+.background-layer {
+    z-index: 1;
+}
+
+.midground-layer {
+    z-index: 2;
+}
+
+.foreground-layer {
+    z-index: 3; /* 确保前景文字能覆盖 Logo */
+}
+
+
+/* 背景图片样式 */
+.background-layer img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* 铺满容器 */
+    /* 优化动画性能 */
+    will-change: transform; 
+}
+
+/* 中景 Logo 样式 */
+.midground-layer img {
+    max-width: 50%;
+    height: auto;
+    will-change: transform, opacity;
+}
+
+/* 前景图片样式 */
+.foreground-layer img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* 铺满容器 */
+    /* 优化动画性能 */
+    will-change: transform; 
+}
+
+/* 前景文字样式 */
+.foreground-layer .hero-title {
+    color: white;
+    font-size: clamp(3em, 8vw, 8em); /* 响应式字体大小 */
+    font-weight: 900;
+    letter-spacing: 0.1em;
+    text-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+    will-change: transform, opacity;
+}
+
+/* 后续内容样式 */
+.content-after-hero {
+    min-height: 200vh; /* 增加滚动距离 */
+    background-color: #1a1a1a;
+    color: #f0f0f0;
+    padding: 100px 20px;
+    text-align: center;
+    font-size: 1.5em;
+}
+.content-after-hero h2 {
+    margin-bottom: 20px;
+    font-size: 2em;
+}
+
+/* --- 补充：SVG 遮罩层 (.overlay) --- */
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 10; /* 必须高于所有图片层 (3 < 10) */
+    pointer-events: none; /* 允许鼠标穿透 */
+    transform-origin: center center;
+    will-change: transform, opacity;
+}
+
+/* --- 补充：Logo 尺寸计算容器 (.logo-container) --- */
+/* 用于 JS 计算 SVG Path 的位置，不应该显示出来 */
+.logo-container {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 300px; /* 调整此值可改变 Logo "洞"的大小 */
+    height: 150px;
+    visibility: hidden; 
+}
+
+/* --- 补充：渐变文字层 (.overlay-copy) --- */
+.overlay-copy {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 11; /* 必须高于遮罩层 (10 < 11)，才能浮现在“洞”之上 */
+    text-align: center;
+    width: 100%;
+}
+
+.overlay-copy h1 {
+    font-size: clamp(3em, 8vw, 6em);
+    font-weight: 900;
+    text-transform: uppercase;
+    line-height: 1;
+    
+    /* 实现文字渐变流光效果的关键 CSS */
+    color: transparent; 
+    /* 初始渐变：上面的颜色是背景色，下面的颜色是目标色 */
+    background-image: linear-gradient(to bottom, #111 50%, #e56461 50%); 
+    background-size: 100% 200%; /* 拉伸背景高度到 200% */
+    background-position: 0% 0%; /* 初始位置显示上半部分 (即背景色) */
+    -webkit-background-clip: text;
+    background-clip: text;
+    
+    opacity: 0;
+    transform: scale(0.8);
+    will-change: transform, opacity, background-position;
+}
