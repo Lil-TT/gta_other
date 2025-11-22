@@ -13,16 +13,34 @@
 </head>
 
 <body>
+    <header class="site-nav">
+        <div class="nav-left">
+            <div class="nav-logo">
+                <span class="logo-icon">🎮</span> 奇迹酷玩乐园
+            </div>
+        </div>
+        <nav class="nav-center">
+            <a href="#" class="active">首页</a>
+            <a href="#">热门介绍</a>
+            <a href="#">游戏中心</a>
+            <a href="#">酷玩圈</a>
+            <a href="#">价格服务</a>
+        </nav>
+        <div class="nav-right">
+            <a href="#" class="icon-link">👤</a>
+            <a href="#" class="icon-link">🌐</a>
+            <a href="#" class="btn-login">立即登录</a>
+        </div>
+    </header>
 
     <main>
         <section class="hero-section">
-
             <div class="background-layer">
-                <img src="./p4_img11.jpg" alt="GTA VI Background Image">
+                <img src="./p4_img11.jpg" alt="Background">
             </div>
 
             <div class="midground-layer">
-                <img src="./logo.png" alt="GTA VI Logo">
+                <img src="./logo.png" alt="Logo">
             </div>
 
             <div class="foreground-layer">
@@ -37,17 +55,45 @@
                             <path id="logoMask" fill="black"></path>
                         </mask>
                     </defs>
-                    <rect width="100%" height="100%" fill="#000" mask="url(#logoRevealMask)" />
+                    <rect width="100%" height="100%" fill="#0d0d12" mask="url(#logoRevealMask)" />
                 </svg>
             </div>
 
-            <div class="overlay-copy">
-                <h1>
-                    VICE CITY<br />
-                    WE OWN THIS<br />
-                    STREET
-                </h1>
+            <div class="hero-content">
+                <div class="content-wrapper">
+                    <div class="tag-badge">✨ 欢迎来到奇迹酷玩乐园</div>
+
+                    <h1 class="main-title">
+                        超越游戏，<br>
+                        <span class="highlight">定义你的酷玩体验</span>
+                    </h1>
+
+                    <p class="sub-text">
+                        不仅仅是玩游戏，这是一场关于感官的极致美学。我们提供专业级的游戏指导与超有趣的互动体验。在这里，每一次点击都是一次胜利。
+                    </p>
+
+                    <div class="cta-group">
+                        <a href="#" class="btn-primary">🚀 立即开启你的酷玩之旅 >></a>
+                        <a href="#" class="btn-secondary">▶ 观看宣传片</a>
+                    </div>
+
+                    <div class="stats-bar">
+                        <div class="stat-item">
+                            <h3>500+</h3>
+                            <p>专业陪玩师</p>
+                        </div>
+                        <div class="stat-item">
+                            <h3>10K+</h3>
+                            <p>满意用户</p>
+                        </div>
+                        <div class="stat-item">
+                            <h3>24/7</h3>
+                            <p>在线服务</p>
+                        </div>
+                    </div>
+                </div>
             </div>
+
             <div class="logo-container"></div>
         </section>
     </main>

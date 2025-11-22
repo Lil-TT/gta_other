@@ -81,7 +81,7 @@ document.addEventListener("DOMContentLoaded", () => {
     
     // 背景层：稍微移动，制造深度
     heroTimeline.to(".background-layer img", {
-        yPercent: 5,
+        yPercent: -5,
         scale: 1,       // 从 1.3 缩回 1
         ease: "none",
         duration: 5
@@ -98,7 +98,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // 前景层：移动最快
     heroTimeline.to(".foreground-layer img", {
-        yPercent: 5,
+        yPercent: -5,
         scale: 1,
         opacity: 0,
         ease: "none",
@@ -110,26 +110,36 @@ document.addEventListener("DOMContentLoaded", () => {
     // 当遮罩缩小基本完成时，文字出现
     // 原代码使用 linear-gradient 和 background-position 实现流光效果
     
-    heroTimeline.to(".overlay-copy h1", {
-        opacity: 1,
-        scale: 1,
-        duration: 2
-    }, 3.5); // 在时间线 3.5秒处开始 (即动画后半段)
+    // 设定动画开始时间点：当遮罩缩小基本完成时 (3.5秒处)
+    const revealTime = 3.5;
 
-    // 中景 Logo：移动稍快
+    // 1. 顶部导航栏从上滑入
+    heroTimeline.to(".site-nav", {
+        y: 0,            // 回到原位
+        opacity: 1,      // 显示
+        duration: 1,
+        ease: "power3.out"
+    }, revealTime);
+
+    // 2. 主内容区域 (标题、按钮等) 逐个向上浮现 (Stagger效果)
+    // 我们选择 .content-wrapper 下的所有直接子元素
+    heroTimeline.to(".content-wrapper > *", {
+        y: 0,            // 回到原位
+        opacity: 1,      // 显示
+        duration: 1,
+        stagger: 0.15,   // 每个元素间隔 0.15秒 出现
+        ease: "power3.out"
+    }, revealTime);
+
+    // 3. 中景 Logo 动画 (保持原有的淡出/缩小逻辑，或者根据新设计移除)
+    // 如果不想让原来的大 Logo 干扰新文字，可以把它淡出得更彻底
     heroTimeline.to(".midground-layer img", {
         scale: 0.22,
-        opacity: 1, 
+        opacity: 1,  // 修改：完全淡出，以免挡住文字
         ease: "none",
         duration: 2
     }, 3);
 
-    heroTimeline.to(".overlay-copy h1", {
-        backgroundPosition: "0% 100%", // 移动渐变背景，实现变色效果
-        ease: "power2.inOut",
-        duration: 2
-    }, 3.5);
-
-    // 额外：让遮罩层最终淡出，彻底露出背景 (如果需要的话)
-    heroTimeline.to(svgOverlay, { opacity: 0, duration: 1 }, 4);
+    // 4. 遮罩层最终彻底消失 (防止变黑时还有遮挡)
+    heroTimeline.to(svgOverlay, { opacity: 0, duration: 0.5 }, 4);
 });

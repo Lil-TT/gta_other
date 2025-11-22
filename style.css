@@ -149,3 +149,170 @@
     transform: scale(0.8);
     will-change: transform, opacity, background-position;
 }
+
+/* --- 1. 顶部导航栏样式 --- */
+.site-nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 20px 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 100; /* 最高层级 */
+    
+    /* 初始状态：隐藏，向上偏移 */
+    opacity: 0;
+    transform: translateY(-100%);
+    background: linear-gradient(to bottom, rgba(0,0,0,0.8), transparent);
+    color: #fff;
+}
+
+.nav-logo {
+    font-weight: bold;
+    font-size: 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: linear-gradient(90deg, #a18cd1 0%, #fbc2eb 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.nav-center a {
+    color: #aaa;
+    text-decoration: none;
+    margin: 0 15px;
+    font-size: 0.9rem;
+    transition: 0.3s;
+}
+
+.nav-center a:hover, .nav-center a.active {
+    color: #fff;
+}
+
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.icon-link {
+    color: #fff;
+    text-decoration: none;
+    font-size: 1.2rem;
+}
+
+.btn-login {
+    background: #00d2ff;
+    color: #000;
+    padding: 8px 20px;
+    border-radius: 4px;
+    text-decoration: none;
+    font-weight: bold;
+    box-shadow: 0 0 15px rgba(0, 210, 255, 0.4);
+}
+
+/* --- 2. 主内容区域样式 (替换原 .overlay-copy) --- */
+.hero-content {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 12; /* 在遮罩层之上 */
+    display: flex;
+    align-items: center; /* 垂直居中 */
+    padding-left: 10%; /* 左侧布局 */
+    pointer-events: none; /* 让鼠标穿透空白区域 */
+}
+
+.content-wrapper {
+    max-width: 600px;
+    color: white;
+    pointer-events: auto; /* 恢复按钮交互 */
+}
+
+/* 初始状态：隐藏，向下偏移 */
+.content-wrapper > * {
+    opacity: 0;
+    transform: translateY(30px);
+}
+
+.tag-badge {
+    display: inline-block;
+    padding: 5px 15px;
+    border: 1px solid #00d2ff;
+    color: #00d2ff;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    margin-bottom: 20px;
+    background: rgba(0, 210, 255, 0.1);
+}
+
+.main-title {
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    line-height: 1.2;
+    margin-bottom: 20px;
+    font-weight: 900;
+}
+
+.main-title .highlight {
+    color: #a18cd1; /* 紫色高亮 */
+    text-shadow: 0 0 20px rgba(161, 140, 209, 0.5);
+}
+
+.sub-text {
+    color: #ccc;
+    line-height: 1.6;
+    margin-bottom: 40px;
+    font-size: 1rem;
+}
+
+.cta-group {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 60px;
+}
+
+.btn-primary {
+    background: linear-gradient(90deg, #00d2ff, #007aff);
+    color: white;
+    padding: 15px 30px;
+    border-radius: 5px; /* 斜角风格可用 clip-path 替代 */
+    text-decoration: none;
+    font-weight: bold;
+    transform: skewX(-10deg); /* 倾斜效果 */
+    display: inline-block;
+}
+
+.btn-secondary {
+    border: 1px solid rgba(255,255,255,0.3);
+    color: white;
+    padding: 15px 30px;
+    border-radius: 5px;
+    text-decoration: none;
+    transform: skewX(-10deg);
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(5px);
+}
+
+/* 底部数据统计 */
+.stats-bar {
+    display: flex;
+    gap: 50px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    padding-top: 20px;
+}
+
+.stat-item h3 {
+    color: #00d2ff;
+    font-size: 1.5rem;
+    margin-bottom: 5px;
+}
+
+.stat-item p {
+    color: #888;
+    font-size: 0.8rem;
+}
